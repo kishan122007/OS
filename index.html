@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini OS Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Mini Operating System Simulator</h1>
+    <p>Process scheduling, memory allocation, and file system simulation in one web interface.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="process-panel">
+      <h2>Process Management</h2>
+      <form id="process-form" class="grid-form">
+        <label>
+          Process Name
+          <input id="process-name" type="text" required placeholder="e.g. Editor">
+        </label>
+        <label>
+          Burst Time
+          <input id="process-burst" type="number" min="1" required placeholder="e.g. 5">
+        </label>
+        <button type="submit">Create Process</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>Name</th>
+              <th>Burst Time</th>
+            </tr>
+          </thead>
+          <tbody id="process-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="scheduler-panel">
+      <h2>CPU Scheduling</h2>
+      <form id="scheduler-form" class="grid-form">
+        <label>
+          Algorithm
+          <select id="algorithm">
+            <option value="fcfs">FCFS (q=0)</option>
+            <option value="rr">Round Robin</option>
+          </select>
+        </label>
+        <label>
+          Time Quantum
+          <input id="quantum" type="number" min="0" value="0">
+        </label>
+        <button type="submit">Run Scheduling</button>
+      </form>
+      <div id="schedule-summary" class="summary"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>Name</th>
+              <th>Waiting</th>
+              <th>Turnaround</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="memory-panel">
+      <h2>Memory Management (First Fit)</h2>
+      <form id="memory-form" class="grid-form">
+        <label>
+          PID
+          <select id="memory-pid"></select>
+        </label>
+        <label>
+          Requested Size
+          <input id="memory-size" type="number" min="1" required placeholder="e.g. 120">
+        </label>
+        <button type="submit">Allocate Memory</button>
+      </form>
+      <div class="button-row">
+        <button id="deallocate-memory" type="button">Deallocate Memory</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Block</th>
+              <th>Size</th>
+              <th>Status</th>
+              <th>PID</th>
+            </tr>
+          </thead>
+          <tbody id="memory-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="file-panel">
+      <h2>File System</h2>
+      <div class="file-grid">
+        <label>
+          File Name
+          <input id="file-name" type="text" placeholder="notes.txt">
+        </label>
+        <label>
+          File Content
+          <textarea id="file-content" rows="4" placeholder="Type content here..."></textarea>
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="create-file">Create</button>
+        <button id="write-file">Write</button>
+        <button id="read-file">Read</button>
+        <button id="delete-file">Delete</button>
+      </div>
+      <div class="file-output" id="file-output">No file selected.</div>
+      <h3>Available Files</h3>
+      <ul id="file-list" class="file-list"></ul>
+    </section>
+  </main>
+
+  <section class="log-panel">
+    <h2>System Log</h2>
+    <ul id="log-list"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
